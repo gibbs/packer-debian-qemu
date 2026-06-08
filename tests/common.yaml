@@ -1,0 +1,26 @@
+package:
+  {{range $.Vars.expected_packages}}
+  {{.}}:
+    installed: true
+  {{end}}
+
+user:
+  packer:
+    exists: true
+
+command:
+  check_timezone:
+    exec: "timedatectl show --property=Timezone --value | tr -d '\n'"
+    exit-status: 0
+    stdout:
+      - "{{$.Vars.expected_timezone}}"
+  check_keyboard_layout:
+    exec: "localectl status | grep 'X11 Layout' | awk '{print $3}'"
+    exit-status: 0
+    stdout:
+      - {{$.Vars.expected_keyboard_layout}}
+  check_locale:
+    exec: "locale | grep LANG="
+    exit-status: 0
+    stdout:
+      - "LANG={{$.Vars.expected_locale}}"

@@ -1,0 +1,22 @@
+#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: ubuntu-server
+    username: packer
+    password: "$6$vgSfgHmoRYFJydEX$j0JkKgUu8omL4LJ5GxL0cpToqJ2PAnhL8yDAWM7zjL19ypxZTaTbtxlyr21Eq9vng7xVFgy34sO41PfRrURbz/"
+  keyboard:
+    layout: gb
+  locale: en_GB.UTF-8
+  timezone: "Europe/London"
+  ssh:
+    install-server: true
+  user-data:
+    users:
+      - name: packer
+        gecos: Packer User
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        groups: users,adm,sudo
+        shell: /bin/bash
+        lock_passwd: false
+        passwd: "$6$vgSfgHmoRYFJydEX$j0JkKgUu8omL4LJ5GxL0cpToqJ2PAnhL8yDAWM7zjL19ypxZTaTbtxlyr21Eq9vng7xVFgy34sO41PfRrURbz/"

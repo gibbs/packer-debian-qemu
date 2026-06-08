@@ -1,0 +1,32 @@
+name: Lint and Validate
+
+on:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'packer/**'
+      - '.github/workflows/lint.yml'
+  pull_request:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'packer/**'
+
+jobs:
+  packer:
+    name: Packer Validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: hashicorp/setup-packer@main
+      - name: Packer Format Check
+        run: packer fmt -check packer/
+      - name: Packer Upstream Init
+        run: packer init packer/upstream.pkr.hcl
+      - name: Packer Upstream Validate
+        run: |
+          cp packer/secrets.pkvars.example.hcl packer/secrets.pkrvars.hcl
+          packer validate -var-file=packer/secrets.pkrvars.hcl packer/upstream.pkr.hcl

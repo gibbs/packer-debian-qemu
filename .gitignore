@@ -1,0 +1,8 @@
+*~
+output/**
+!output/.gitkeep
+packer/ssh/*
+packer.log
+/debug-goss-spec.yaml
+/goss-spec.yaml
+*.pkrvars.hcl
