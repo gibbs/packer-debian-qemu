@@ -1,5 +1,7 @@
 # Packer Debian QEMU Images
 
+[![Lint](https://github.com/gibbs/packer-debian-qemu/actions/workflows/lint.yml/badge.svg)](https://github.com/gibbs/packer-debian-qemu/actions/workflows/lint.yml)
+
 Packer configurations for creating clean, unoptimised, upstream-based Debian
 and Ubuntu QEMU images designed for further extension.
 
